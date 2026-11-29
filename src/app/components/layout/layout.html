@@ -1,0 +1,62 @@
+<div class="admin-wrapper">
+  <!-- Sidebar -->
+  <aside class="sidebar" [class.collapsed]="!sidebarOpen">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <i class="bi bi-box"></i>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">AdminPanel</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a routerLink="/home" routerLinkActive="active" class="nav-item" title="Inicio">
+        <i class="bi bi-house"></i>
+        <span class="nav-text">Inicio</span>
+      </a>
+      <a routerLink="/productos" routerLinkActive="active" class="nav-item" title="Productos">
+        <i class="bi bi-box"></i>
+        <span class="nav-text">Productos</span>
+      </a>
+      <a routerLink="/categorias" routerLinkActive="active" class="nav-item" title="Categorías">
+        <i class="bi bi-tag"></i>
+        <span class="nav-text">Categorías</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" class="logout-btn" (click)="cerrarSesion()" title="Cerrar sesión">
+        <i class="bi bi-box-arrow-right"></i>
+        <span class="nav-text">Cerrar sesión</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Container -->
+  <div class="main-container">
+    <!-- Top Navbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="toggle-btn" (click)="toggleSidebar()" title="Alternar menú">
+          <i class="bi bi-list"></i>
+        </button>
+        <h2 class="topbar-title">Sistema de administración</h2>
+      </div>
+
+      <div class="topbar-right">
+        <div class="user-profile">
+          <div class="user-avatar">
+            <i class="bi bi-person-fill"></i>
+          </div>
+          <span class="user-name">{{ usuario() }}</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="page-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

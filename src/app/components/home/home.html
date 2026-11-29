@@ -1,0 +1,56 @@
+<div class="home-container">
+  <div class="welcome-header">
+    <h1 class="welcome-title">Bienvenido al sistema de administración</h1>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="stats-grid">
+    <!-- Card Productos -->
+    <div class="stat-card">
+      <div class="stat-icon-wrapper blue">
+        <i class="bi bi-box-fill"></i>
+      </div>
+      <div class="stat-details">
+        <h2 class="stat-number">125</h2>
+        <p class="stat-label">Productos registrados</p>
+      </div>
+    </div>
+
+    <!-- Card Categorías -->
+    <div class="stat-card">
+      <div class="stat-icon-wrapper green">
+        <i class="bi bi-tag-fill"></i>
+      </div>
+      <div class="stat-details">
+        <h2 class="stat-number">12</h2>
+        <p class="stat-label">Categorías registradas</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Últimos movimientos card -->
+  <div class="content-card">
+    <div class="card-header">
+      <div class="header-left">
+        <i class="bi bi-clock card-icon"></i>
+        <h3 class="card-title">Últimos movimientos</h3>
+      </div>
+      <a routerLink="/productos" class="view-all-link">
+        <span>Ver todos</span>
+        <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="movements-list">
+      @for (mov of ultimosMovimientos; track mov.nombre) {
+        <div class="movement-row">
+          <div class="movement-name">{{ mov.nombre }}</div>
+          <div class="movement-date">{{ mov.fecha }}</div>
+          <div class="movement-badge">
+            <span class="badge active">{{ mov.estado }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

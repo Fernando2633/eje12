@@ -1,0 +1,144 @@
+<div class="productos-container">
+  <!-- Page Header -->
+  <div class="page-title-row">
+    <div class="icon-box">
+      <i class="bi bi-box-seam-fill"></i>
+    </div>
+    <h1 class="page-title">Productos</h1>
+  </div>
+
+  @if (mensajeExito) {
+    <div class="alert alert-success">
+      <i class="bi bi-check-circle-fill"></i>
+      <span>{{ mensajeExito }}</span>
+    </div>
+  }
+
+  @if (mensajeError) {
+    <div class="alert alert-danger">
+      <i class="bi bi-exclamation-triangle-fill"></i>
+      <span>{{ mensajeError }}</span>
+    </div>
+  }
+
+  <!-- Form Card -->
+  <div class="card form-card">
+    <div class="card-header">
+      <h3 class="card-title">
+        {{ editandoId ? 'Editar producto' : 'Registrar producto' }}
+      </h3>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="guardarProducto()" class="product-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="nombre">Nombre *</label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              [(ngModel)]="nombre"
+              placeholder="Ej. Laptop Gamer"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="descripcion">Descripción</label>
+            <input
+              type="text"
+              id="descripcion"
+              name="descripcion"
+              [(ngModel)]="descripcion"
+              placeholder="Descripción del producto"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="precio">Precio *</label>
+            <input
+              type="number"
+              id="precio"
+              name="precio"
+              [(ngModel)]="precio"
+              placeholder="0.00"
+              step="0.01"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            <i class="bi" [class.bi-plus-lg]="!editandoId" [class.bi-check-lg]="editandoId"></i>
+            <span>{{ editandoId ? 'Actualizar producto' : '+ Guardar producto' }}</span>
+          </button>
+
+          @if (editandoId) {
+            <button type="button" class="btn btn-secondary" (click)="cancelarEdicion()">
+              Cancelar
+            </button>
+          }
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Table Card -->
+  <div class="card table-card">
+    <div class="card-header">
+      <h3 class="card-title">Listado de productos</h3>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Precio</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of productos(); track item.id) {
+              <tr>
+                <td class="font-bold">{{ item.id }}</td>
+                <td class="font-medium text-dark">{{ item.nombre }}</td>
+                <td class="text-muted">{{ item.descripcion }}</td>
+                <td class="font-bold text-dark">{{ item.precio | currency:'USD':'symbol':'1.2-2' }}</td>
+                <td>
+                  <div class="actions-wrapper">
+                    <button
+                      type="button"
+                      class="action-btn edit-btn"
+                      (click)="editar(item)"
+                      title="Editar"
+                    >
+                      <i class="bi bi-pencil-fill"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="action-btn delete-btn"
+                      (click)="eliminar(item.id)"
+                      title="Eliminar"
+                    >
+                      <i class="bi bi-trash-fill"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="5" class="empty-state">
+                  No hay productos registrados actualmente.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
