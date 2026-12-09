@@ -4,52 +4,56 @@
     <div class="brand-panel">
       <div class="brand-header">
         <div class="logo-box">
-          <i class="bi bi-box-fill"></i>
+          <i class="bi bi-grid-1x2-fill"></i>
         </div>
         <h1 class="brand-title">AdminPanel</h1>
         <p class="brand-subtitle">Sistema de administración<br>de productos y categorías</p>
       </div>
 
       <div class="illustration-container">
-        <!-- SVG Illustration matching the screenshot: Laptop with Cart + Shopping Bag -->
         <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-illustration">
-          <!-- Glow / shadow base -->
-          <ellipse cx="160" cy="195" rx="130" ry="14" fill="rgba(0, 0, 0, 0.15)" />
-          
-          <!-- Laptop Base -->
-          <path d="M40 180 L230 180 L218 190 L52 190 Z" fill="#93c5fd" />
-          <rect x="50" y="180" width="170" height="4" rx="2" fill="#cbd5e1" />
-          <path d="M120 180 L150 180 L148 184 L122 184 Z" fill="#64748b" />
-          
-          <!-- Laptop Screen -->
-          <rect x="62" y="80" width="146" height="100" rx="8" fill="#1e293b" stroke="#60a5fa" stroke-width="3" />
-          <!-- Screen Display Inner -->
-          <rect x="68" y="86" width="134" height="88" rx="4" fill="#2563eb" />
-          
-          <!-- Shopping Cart on Laptop Screen -->
-          <g transform="translate(112, 106) scale(1.4)">
-            <path d="M0 2 h4 l4 14 h14 l3 -10 h-18" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-            <circle cx="9" cy="19" r="2" fill="#ffffff" />
-            <circle cx="21" cy="19" r="2" fill="#ffffff" />
-          </g>
+          <!-- Soft base shadow -->
+          <ellipse cx="160" cy="198" rx="115" ry="12" fill="rgba(0, 0, 0, 0.16)" />
 
-          <!-- Shopping Bag next to Laptop -->
-          <g transform="translate(205, 120)">
-            <!-- Bag shadow -->
-            <ellipse cx="38" cy="72" rx="32" ry="8" fill="rgba(0,0,0,0.2)" />
-            <!-- Bag body -->
-            <path d="M10 20 L66 20 L72 70 L4 70 Z" fill="url(#bagGradient)" />
-            <!-- Bag Handles -->
-            <path d="M24 20 C24 6, 36 6, 36 20" stroke="#f1f5f9" stroke-width="3.5" fill="none" stroke-linecap="round" />
-            <path d="M40 20 C40 6, 52 6, 52 20" stroke="#f1f5f9" stroke-width="3.5" fill="none" stroke-linecap="round" />
-            <!-- Bag Fold Accent -->
-            <path d="M10 20 L4 70 L20 70 L24 20 Z" fill="rgba(0,0,0,0.15)" />
+          <!-- Floating Dashboard Card -->
+          <rect x="34" y="34" width="224" height="148" rx="16" fill="#ffffff" fill-opacity="0.14" stroke="#99f6e4" stroke-opacity="0.45" stroke-width="1.5" />
+          <rect x="48" y="48" width="196" height="120" rx="12" fill="#ffffff" />
+
+          <!-- Card Header dots & pill -->
+          <circle cx="66" cy="66" r="4" fill="#0f766e" />
+          <circle cx="79" cy="66" r="4" fill="#d97706" />
+          <circle cx="92" cy="66" r="4" fill="#cbd5e1" />
+          <rect x="174" y="60" width="54" height="12" rx="6" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1" />
+
+          <!-- Metric Bars -->
+          <rect x="62" y="88" width="76" height="8" rx="4" fill="#e7e5e4" />
+          <rect x="62" y="88" width="54" height="8" rx="4" fill="#0f766e" />
+
+          <rect x="62" y="108" width="112" height="8" rx="4" fill="#e7e5e4" />
+          <rect x="62" y="108" width="84" height="8" rx="4" fill="#0d9488" />
+
+          <rect x="62" y="128" width="96" height="8" rx="4" fill="#e7e5e4" />
+          <rect x="62" y="128" width="60" height="8" rx="4" fill="#d97706" />
+
+          <!-- Mini spark bars -->
+          <rect x="62" y="146" width="14" height="10" rx="3" fill="#ccfbf1" />
+          <rect x="82" y="142" width="14" height="14" rx="3" fill="#99f6e4" />
+          <rect x="102" y="138" width="14" height="18" rx="3" fill="#0f766e" />
+          <rect x="122" y="144" width="14" height="12" rx="3" fill="#fde68a" />
+
+          <!-- Floating Amber Package Badge -->
+          <g transform="translate(204, 102)">
+            <rect x="0" y="0" width="84" height="84" rx="20" fill="url(#amberBadge)" />
+            <rect x="4" y="4" width="76" height="76" rx="16" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5" />
+            <!-- Minimalist cube / box icon -->
+            <path d="M42 22 L60 31.5 V51.5 L42 61 L24 51.5 V31.5 Z" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" fill="rgba(255,255,255,0.12)" />
+            <path d="M24 31.5 L42 41 L60 31.5 M42 41 V61" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
           </g>
 
           <defs>
-            <linearGradient id="bagGradient" x1="10" y1="20" x2="72" y2="70" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#a855f7" />
-              <stop offset="1" stop-color="#7c3aed" />
+            <linearGradient id="amberBadge" x1="0" y1="0" x2="84" y2="84" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#f59e0b" />
+              <stop offset="1" stop-color="#d97706" />
             </linearGradient>
           </defs>
         </svg>
@@ -60,7 +64,7 @@
     <div class="form-panel">
       <div class="form-header">
         <div class="form-icon">
-          <i class="bi bi-lock-fill"></i>
+          <i class="bi bi-shield-lock-fill"></i>
         </div>
         <h2 class="form-title">Iniciar sesión</h2>
         <p class="form-subtitle">Ingresa tus credenciales</p>
